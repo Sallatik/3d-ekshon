@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Джва года: 3D-экшон (MVP)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu" class="panel">
+    <h1>Джва года: прототип 3D-экшона</h1>
+    <p>Выберите сторону конфликта.</p>
+    <div class="roles">
+      <button class="role-btn" data-role="elf">Лесные эльфы</button>
+      <button class="role-btn" data-role="guard">Охрана дворца</button>
+      <button class="role-btn" data-role="villain">Злодей</button>
+    </div>
+    <p class="hint">WASD: движение, стрелки: разворот, Space: прыжок, F: атака, E: взаимодействие, G: грабить караван, H: лечение, P: покупка, C: коляска, K: сохранить, L: загрузить, T: приказ (злодей).</p>
+  </div>
+
+  <div id="hud" class="panel hidden">
+    <div class="row"><strong>Роль:</strong> <span id="hudRole">-</span></div>
+    <div class="row"><strong>Зона:</strong> <span id="hudZone">-</span></div>
+    <div class="row"><strong>HP:</strong> <span id="hudHp">100</span></div>
+    <div class="row"><strong>Золото:</strong> <span id="hudGold">0</span></div>
+    <div class="row"><strong>Аптечки:</strong> <span id="hudKits">0</span></div>
+    <div class="row"><strong>Убийства:</strong> <span id="hudKills">0</span></div>
+    <div class="row"><strong>Травмы:</strong> <span id="hudInjuries">нет</span></div>
+    <div class="row objective"><strong>Задача:</strong> <span id="hudObjective">-</span></div>
+  </div>
+
+  <div id="message"></div>
+  <div id="eyeMask" class="hidden"></div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      const warn = document.createElement("div");
+      warn.style.position = "absolute";
+      warn.style.inset = "0";
+      warn.style.display = "grid";
+      warn.style.placeItems = "center";
+      warn.style.background = "rgba(4, 10, 16, 0.94)";
+      warn.style.color = "#fff";
+      warn.style.textAlign = "center";
+      warn.style.padding = "18px";
+      warn.innerHTML = "Запуск через file:// не поддерживается.<br>Поднимите локальный сервер и откройте <code>http://localhost:8080</code>.";
+      document.body.appendChild(warn);
+    }
+  </script>
+  <script async src="https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://threejs.org/build/three.module.js",
+        "three/addons/": "https://threejs.org/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
